@@ -1,3 +1,7 @@
-/dist/
-/.taste-skill/
-/shots/
+dist/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+enhanced/
+product-ready/

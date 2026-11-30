@@ -1,0 +1,37 @@
+{
+  "type": "prompt",
+  "title": {
+    "fa": "حذف نویز با حفظ بافت",
+    "en": "Denoise While Keeping Texture"
+  },
+  "summary": {
+    "fa": "نویز و دانه‌های ناشی از ISO بالا را پاک کن، بدون اینکه تصویر پلاستیکی و صاف شود.",
+    "en": "Remove high-ISO noise and grain without making the image look plastic or over-smoothed."
+  },
+  "description": {
+    "fa": "نویز رنگی و روشنایی عکس‌های شبانه یا موبایلی را کم می‌کند. نکته کلیدی این پرامپت جمله «بافت‌ها را صاف نکن» است که جلوی ظاهر پلاستیکی را می‌گیرد.\n\nاگر هنوز نویز دیده می‌شود، یک بار دیگر روی خروجی اجرا کنید، نه اینکه شدت را در یک مرحله خیلی زیاد کنید.",
+    "en": "Reduces color and luminance noise in night or phone photos. The key is the 'do not smooth textures' line, which prevents the plastic look.\n\nIf noise remains, run it once more on the output instead of asking for extreme strength in a single pass."
+  },
+  "tags": {
+    "fa": [
+      "حذف نویز",
+      "نویز",
+      "ISO بالا"
+    ],
+    "en": [
+      "Denoise",
+      "Noise",
+      "High ISO"
+    ]
+  },
+  "difficulty": {
+    "fa": "مبتدی",
+    "en": "Beginner"
+  },
+  "created": "2026-12-01",
+  "files": {
+    "fa": "prompt.fa.md",
+    "en": "prompt.en.md"
+  },
+  "featured": false
+}

@@ -1,0 +1,43 @@
+{
+  "type": "skill",
+  "title": {
+    "fa": "اسکیل بهبود تصویر",
+    "en": "Image Enhancer Skill"
+  },
+  "summary": {
+    "fa": "حذف نویز، بزرگ‌نمایی، کنتراست و شارپ عکس‌ها به‌صورت محلی و دسته‌ای با چند پریست آماده.",
+    "en": "Denoise, upscale, contrast and sharpen photos locally in batch, with ready-made presets."
+  },
+  "description": {
+    "fa": "یک اسکیل Claude همراه با اسکریپت پایتون که عکس‌ها را بدون ساختن جزئیات ساختگی بهتر می‌کند.\n\nچهار پریست دارد: عمومی، نور کم، پرتره و اسکن سند. می‌توانید یک عکس یا کل یک پوشه را پردازش کنید و اندازه، شدت حذف نویز و شارپ را خودتان تنظیم کنید. فایل اصلی هرگز بازنویسی نمی‌شود.\n\nبرای ترمیم‌های سنگین مثل پارگی یا رنگی‌سازی، از پرامپت‌های این مجموعه در یک ابزار تصویری مولد استفاده کنید.",
+    "en": "A Claude Skill with a bundled Python script that improves photos without inventing fake detail.\n\nIt has four presets: auto, low light, portrait and document scan. Process one photo or a whole folder and tune size, denoise and sharpen strength. Your original file is never overwritten.\n\nFor heavy restoration such as tears or colorizing, use the prompts in this collection with a generative image tool."
+  },
+  "tags": {
+    "fa": [
+      "اسکیل",
+      "پایتون",
+      "افزایش رزولوشن",
+      "حذف نویز"
+    ],
+    "en": [
+      "Skill",
+      "Python",
+      "Upscale",
+      "Denoise"
+    ]
+  },
+  "difficulty": {
+    "fa": "مبتدی",
+    "en": "Beginner"
+  },
+  "featured": true,
+  "nodes": [
+    "SKILL.md",
+    "enhance.py",
+    "OpenCV",
+    "Pillow"
+  ],
+  "created": "2026-12-01",
+  "image": "preview.jpg",
+  "entry": "SKILL.md"
+}

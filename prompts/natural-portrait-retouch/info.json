@@ -1,0 +1,37 @@
+{
+  "type": "prompt",
+  "title": {
+    "fa": "روتوش طبیعی پرتره",
+    "en": "Natural Portrait Retouch"
+  },
+  "summary": {
+    "fa": "پوست و نور چهره را بهتر کن اما هویت، حالت چهره و بافت طبیعی پوست را حفظ کن.",
+    "en": "Improve skin and facial lighting while preserving identity, expression and natural skin texture."
+  },
+  "description": {
+    "fa": "روتوش ظریف برای عکس‌های پرسنلی، پروفایل و پرتره. پرامپت عمداً از «صاف‌کردن پوست» پرهیز می‌کند و روی یکنواخت‌کردن رنگ و نور تمرکز دارد.\n\nقبل از انتشار عکس افراد، رضایت آن‌ها را بگیرید و بررسی کنید که چهره تغییر نکرده باشد.",
+    "en": "Subtle retouching for ID, profile and portrait photos. The prompt deliberately avoids 'smoothing skin' and focuses on evening out color and light.\n\nGet consent before publishing photos of people and verify that the face has not been altered."
+  },
+  "tags": {
+    "fa": [
+      "پرتره",
+      "روتوش",
+      "چهره"
+    ],
+    "en": [
+      "Portrait",
+      "Retouch",
+      "Face"
+    ]
+  },
+  "difficulty": {
+    "fa": "متوسط",
+    "en": "Intermediate"
+  },
+  "created": "2026-12-01",
+  "files": {
+    "fa": "prompt.fa.md",
+    "en": "prompt.en.md"
+  },
+  "featured": false
+}

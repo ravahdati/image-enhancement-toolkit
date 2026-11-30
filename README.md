@@ -1,22 +1,35 @@
-# Image Enhancement Toolkit
+# Image Enhancement Toolkit · کیت بهبود تصویر
+
+[![Deploy](https://github.com/ravahdati/image-enhancement-toolkit/actions/workflows/deploy.yml/badge.svg)](https://github.com/ravahdati/image-enhancement-toolkit/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+🌐 **https://ravahdati.github.io/image-enhancement-toolkit/**
 
 ## English
 
-A bilingual directory of image enhancement websites, copyable prompts, and downloadable agent skills. Browse service features and pricing, find a prompt for your model, or download a skill.
+Ready-made **prompts** and **skills** to enhance, upscale, denoise and restore images with AI, plus a bilingual (Persian/English) website to browse them.
 
-- Catalog data lives in [websites](data/websites.json), [prompts](data/prompts.json), and [skills](data/skills.json). Skill files belong in [skills/](skills/). Each entry has Persian and English content and can point to an image in `assets/images/`.
-- Run `node scripts/build.js` with Node.js 22 or later. To preview, run `python -m http.server 8000 --directory dist` and open [localhost:8000](http://localhost:8000/). The GitHub Actions workflow publishes `dist/` when GitHub Pages uses **GitHub Actions** as its source.
-
-<div dir="rtl" lang="fa">
+- **Prompts** (`prompts/`): 8 copy-ready prompts in English and Persian. Open a prompt and use the Copy button on the code box.
+- **Skills** (`skills/`): Claude Skills with Python scripts: `image-enhancer` (denoise, upscale, sharpen, low light, scans) and `product-photo-prep` (store-ready product photos).
+- **Website** (`site/`): link-driven showcase with light/dark themes, deployed to GitHub Pages.
 
 ## فارسی
 
-فهرست دوزبانهٔ وب‌سایت‌های بهبود تصویر، پرامپت‌های قابل کپی و اسکیل‌های قابل دانلود. قابلیت‌ها و قیمت‌گذاری سرویس‌ها را بررسی کنید، پرامپت مناسب مدل خود را پیدا کنید یا یک اسکیل دانلود کنید.
+**پرامپت** و **اسکیل** آماده برای بهبود، بزرگ‌نمایی، حذف نویز و ترمیم تصاویر با هوش مصنوعی، به‌همراه یک سایت دو زبانه (فارسی/انگلیسی) برای مرور آن‌ها.
 
-- داده‌ها در سه فایل [وب‌سایت‌ها](data/websites.json)، [پرامپت‌ها](data/prompts.json) و [اسکیل‌ها](data/skills.json) قرار دارند. فایل‌های دانلودی در پوشهٔ [skills](skills/) هستند. هر مورد محتوای فارسی و انگلیسی دارد و می‌تواند به تصویری در پوشهٔ `assets/images/` اشاره کند.
-- برای ساخت، دستور `node scripts/build.js` را با Node.js نسخهٔ ۲۲ یا جدیدتر اجرا کنید. برای پیش‌نمایش، دستور `python -m http.server 8000 --directory dist` را اجرا کنید و [localhost:8000](http://localhost:8000/) را باز کنید. برای انتشار، منبع GitHub Pages را روی **GitHub Actions** قرار دهید.
+- **پرامپت‌ها** (`prompts/`): ۸ پرامپت آماده به دو زبان فارسی و انگلیسی. پرامپت را باز کنید و از دکمه Copy روی باکس کد استفاده کنید.
+- **اسکیل‌ها** (`skills/`): اسکیل‌های Claude همراه با اسکریپت پایتون: `image-enhancer` (حذف نویز، بزرگ‌نمایی، شارپ، نور کم، اسکن) و `product-photo-prep` (عکس محصول آماده فروشگاه).
+- **سایت** (`site/`): ویترین لینک‌محور با تم روشن و تاریک که روی GitHub Pages منتشر می‌شود.
 
-</div>
+## Add an item · افزودن مورد جدید
 
-**GitHub topics / موضوعات گیت‌هاب**  
-`image-enhancement` · `image-processing` · `curated-list` · `prompts` · `agent-skills` · `bilingual`
+1. Create `prompts/<slug>/` (with `info.json`, `prompt.en.md`, `prompt.fa.md`) or `skills/<slug>/` (with `info.json`, `SKILL.md`, optional `preview.jpg`).
+2. `git add . && git commit -m "Add <slug>" && git push` - the GitHub Action rebuilds the site automatically.
+
+`info.json` text fields accept `{ "fa": "...", "en": "..." }`. Preview locally: `node scripts/build.js && npx serve dist`.
+
+## Contact · ارتباط
+
+[Telegram @ra_vahdati](https://t.me/ra_vahdati) · [LinkedIn](https://www.linkedin.com/in/rasoolvahdati/) · [GitHub @ravahdati](https://github.com/ravahdati)
+
+MIT License

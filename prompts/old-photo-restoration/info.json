@@ -1,0 +1,37 @@
+{
+  "type": "prompt",
+  "title": {
+    "fa": "ترمیم عکس قدیمی",
+    "en": "Old Photo Restoration"
+  },
+  "summary": {
+    "fa": "خط‌وخش، لکه، پارگی و محوشدگی عکس‌های قدیمی را ترمیم کن و در صورت نیاز رنگی‌شان کن.",
+    "en": "Repair scratches, stains, tears and fading in old photos, with optional natural colorization."
+  },
+  "description": {
+    "fa": "برای عکس‌های اسکن‌شده خانوادگی و آرشیوی. پرامپت ابتدا آسیب‌ها را ترمیم می‌کند و رنگی‌سازی را به‌صورت یک گام اختیاری جدا می‌گذارد تا کنترل بیشتری داشته باشید.\n\nاگر فقط ترمیم می‌خواهید، خط مربوط به رنگی‌سازی را حذف کنید. عکس را با اسکن 600dpi یا بالاتر بدهید.",
+    "en": "For scanned family and archive photos. The prompt repairs damage first and keeps colorization as a separate optional step so you stay in control.\n\nIf you only want repair, delete the colorization line. Provide a scan of 600 dpi or higher."
+  },
+  "tags": {
+    "fa": [
+      "ترمیم عکس قدیمی",
+      "خط و خش",
+      "رنگی‌سازی"
+    ],
+    "en": [
+      "Restoration",
+      "Scratches",
+      "Colorize"
+    ]
+  },
+  "difficulty": {
+    "fa": "متوسط",
+    "en": "Intermediate"
+  },
+  "created": "2026-12-01",
+  "files": {
+    "fa": "prompt.fa.md",
+    "en": "prompt.en.md"
+  },
+  "featured": false
+}

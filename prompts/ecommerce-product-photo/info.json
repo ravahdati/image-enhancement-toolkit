@@ -1,0 +1,37 @@
+{
+  "type": "prompt",
+  "title": {
+    "fa": "عکس محصول فروشگاهی",
+    "en": "E-commerce Product Photo"
+  },
+  "summary": {
+    "fa": "پس‌زمینه را تمیز و سفید کن، نور را یکنواخت کن و عکس محصول را برای فروشگاه آنلاین آماده کن.",
+    "en": "Clean the background to white, even out lighting and prepare product photos for an online store."
+  },
+  "description": {
+    "fa": "برای عکس محصولات در ووکامرس، دیجی‌کالا و مارکت‌پلیس‌ها. پرامپت پس‌زمینه سفید، سایه ملایم و حفظ دقیق رنگ محصول را تضمین می‌کند.\n\nرنگ و جزئیات محصول نباید تغییر کند؛ حتماً خروجی را با محصول واقعی مقایسه کنید. برای پردازش دسته‌ای از اسکیل product-photo-prep استفاده کنید.",
+    "en": "For product photos in WooCommerce and marketplaces. The prompt ensures a white background, soft shadow and exact product color.\n\nThe product's color and details must not change, so always compare the output with the real item. For batch processing use the product-photo-prep skill."
+  },
+  "tags": {
+    "fa": [
+      "عکس محصول",
+      "فروشگاه آنلاین",
+      "ووکامرس"
+    ],
+    "en": [
+      "Product photo",
+      "E-commerce",
+      "WooCommerce"
+    ]
+  },
+  "difficulty": {
+    "fa": "متوسط",
+    "en": "Intermediate"
+  },
+  "created": "2026-12-01",
+  "files": {
+    "fa": "prompt.fa.md",
+    "en": "prompt.en.md"
+  },
+  "featured": false
+}

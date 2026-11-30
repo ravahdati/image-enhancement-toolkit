@@ -1,0 +1,37 @@
+{
+  "type": "prompt",
+  "title": {
+    "fa": "بهبود کلی کیفیت عکس",
+    "en": "General Photo Enhancement"
+  },
+  "summary": {
+    "fa": "یک پرامپت همه‌کاره برای بهتر کردن وضوح، رنگ و نور هر عکس بدون تغییر محتوای آن.",
+    "en": "An all-round prompt that improves clarity, color and lighting of any photo without changing its content."
+  },
+  "description": {
+    "fa": "این پرامپت نقطه شروع مناسبی برای اغلب عکس‌هاست. وضوح، نویز، کنتراست و رنگ را با هم بهبود می‌دهد و صریحاً از مدل می‌خواهد چیزی به عکس اضافه یا از آن حذف نکند.\n\nعکس را به همراه پرامپت به ابزار ویرایش تصویر (ChatGPT، Gemini، Claude و مشابه) بدهید. اگر نتیجه بیش از حد «صاف» یا مصنوعی شد، جمله مربوط به بافت طبیعی را پررنگ‌تر کنید.",
+    "en": "A solid starting point for most photos. It improves sharpness, noise, contrast and color together and explicitly tells the model not to add or remove anything.\n\nAttach your photo along with the prompt in an image-editing tool (ChatGPT, Gemini, Claude and similar). If the result looks too smooth or artificial, strengthen the natural-texture sentence."
+  },
+  "tags": {
+    "fa": [
+      "بهبود کلی",
+      "عکس",
+      "کیفیت"
+    ],
+    "en": [
+      "General",
+      "Photo",
+      "Quality"
+    ]
+  },
+  "difficulty": {
+    "fa": "مبتدی",
+    "en": "Beginner"
+  },
+  "created": "2026-12-01",
+  "files": {
+    "fa": "prompt.fa.md",
+    "en": "prompt.en.md"
+  },
+  "featured": true
+}
