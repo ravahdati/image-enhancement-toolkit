@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "photo-enhancement-brief",
+    "title": { "fa": "دستورکار بهبود عکس", "en": "Photo enhancement brief" },
+    "summary": {
+      "fa": "اسکیلی برای بررسی عکس و تهیهٔ دستور ویرایش متناسب با آن.",
+      "en": "A skill for inspecting a photo and writing a focused editing brief."
+    },
+    "description": {
+      "fa": "اسکیل مشکل قابل مشاهده را مشخص می‌کند، اصلاح‌ها را اولویت می‌دهد و می‌گوید چه چیزهایی در خروجی باید حفظ شوند.",
+      "en": "The skill identifies visible issues, prioritizes fixes, and records which details the edit should preserve."
+    },
+    "thumbnail": {
+      "src": "assets/images/workbench.webp",
+      "alt": { "fa": "دست‌های سازندهٔ ویولن روی میز کار", "en": "A luthier working on a violin body" }
+    },
+    "compatibility": {
+      "fa": "دستیار سازگار با Agent Skills با امکان دیدن تصویر یا دریافت توضیح کاربر.",
+      "en": "An Agent Skills-compatible assistant that can view images or work from a user description."
+    },
+    "download": "skills/photo-enhancement-brief/SKILL.md"
+  },
+  {
+    "slug": "photo-restoration-review",
+    "title": { "fa": "بازبینی ترمیم عکس", "en": "Photo restoration review" },
+    "summary": {
+      "fa": "اسکیلی برای مقایسهٔ عکس اصلی و نسخهٔ ترمیم‌شده.",
+      "en": "A skill for comparing a source photo with its restored version."
+    },
+    "description": {
+      "fa": "با مقایسهٔ دو نسخه، تغییرات ناخواسته در بافت، نوشته‌ها، چهره و کادر را پیدا کنید و اصلاح بعدی را مشخص کنید.",
+      "en": "Compare the two versions for unwanted changes to texture, wording, faces, and framing, then identify the next repair."
+    },
+    "thumbnail": {
+      "src": "assets/images/street.webp",
+      "alt": { "fa": "جاده‌ای شنی در دامنهٔ کوهستان ایسلند", "en": "A gravel road along an Icelandic mountainside" }
+    },
+    "compatibility": {
+      "fa": "دستیار سازگار با Agent Skills با امکان بررسی دو تصویر.",
+      "en": "An Agent Skills-compatible assistant that can inspect two images."
+    },
+    "download": "skills/photo-restoration-review/SKILL.md"
+  }
+]
