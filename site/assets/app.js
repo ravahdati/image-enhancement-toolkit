@@ -6,15 +6,20 @@
     fa: {
       siteName: 'کیت بهبود تصویر',
       skip: 'پرش به محتوا',
-      eyebrow: 'پرامپت · اسکیل · رایگان و متن‌باز',
-      heroTitle: 'عکس‌هایتان را <span class="grad-text">واضح‌تر و باکیفیت‌تر</span> کنید',
-      heroText: 'مجموعه‌ای از پرامپت‌های آماده و اسکیل‌های کاربردی برای بهبود، بزرگ‌نمایی و ترمیم تصاویر با هوش مصنوعی.',
-      before: 'قبل', after: 'بعد', slider: 'مقایسه قبل و بعد',
-      statPrompts: 'پرامپت', statSkills: 'اسکیل', statLangs: 'زبان',
+      heroText: 'برای کاهش نویز، بزرگ‌نمایی، ترمیم عکس‌های قدیمی و آماده‌سازی عکس محصول، از پرامپت‌های آماده و اسکریپت‌های پردازش تصویر استفاده کنید.',
+      collectionSummary: '{prompts} پرامپت فارسی و انگلیسی · {skills} اسکیل پایتون',
+      browsePrompts: 'مشاهدهٔ پرامپت‌ها', browseSkills: 'مشاهدهٔ اسکیل‌ها',
+      libraryTitle: 'پرامپت‌ها و اسکیل‌ها', typeFilter: 'نوع محتوا', tagFilter: 'موضوع',
+      lightTheme: 'روز', darkTheme: 'شب', useLightTheme: 'تغییر به حالت روز', useDarkTheme: 'تغییر به حالت شب',
+      changeLanguage: 'تغییر زبان به انگلیسی',
+      comparisonImage: 'کلبه‌ای روشن کنار دریاچهٔ کوهستانی در گرگ‌ومیش',
+      before: 'قبل', after: 'بعد', slider: 'مقایسهٔ تصویر قبل و بعد',
+      comparisonAmount: '{percent} تصویر بهبودیافته',
       tabAll: 'همه', tabPrompt: 'پرامپت‌ها', tabSkill: 'اسکیل‌ها',
-      search: 'جستجوی پرامپت یا اسکیل…',
+      searchLabel: 'جستجو در مجموعه', search: 'نام یا موضوع',
       all: 'همه تگ‌ها',
       empty: 'موردی پیدا نشد.',
+      loading: 'در حال بارگذاری فهرست…', results: '{count} مورد',
       back: 'بازگشت به لیست',
       typePrompt: 'پرامپت', typeSkill: 'اسکیل',
       featured: 'ویژه',
@@ -45,15 +50,20 @@
     en: {
       siteName: 'Image Enhancement Toolkit',
       skip: 'Skip to content',
-      eyebrow: 'Prompts · Skills · Free & open source',
-      heroTitle: 'Make your images <span class="grad-text">sharper and cleaner</span>',
-      heroText: 'Ready-made prompts and practical skills to enhance, upscale and restore images with AI.',
+      heroText: 'Use ready-made prompts and image processing scripts to reduce noise, upscale images, restore old photos, and prepare product shots.',
+      collectionSummary: '{prompts} bilingual prompts · {skills} Python skills',
+      browsePrompts: 'Browse prompts', browseSkills: 'Browse skills',
+      libraryTitle: 'Prompts and skills', typeFilter: 'Content type', tagFilter: 'Topic',
+      lightTheme: 'Day', darkTheme: 'Night', useLightTheme: 'Switch to day mode', useDarkTheme: 'Switch to night mode',
+      changeLanguage: 'Switch language to Persian',
+      comparisonImage: 'A lit cabin on a mountain lake at dusk',
       before: 'Before', after: 'After', slider: 'Before and after comparison',
-      statPrompts: 'Prompts', statSkills: 'Skills', statLangs: 'Languages',
+      comparisonAmount: '{percent} enhanced image',
       tabAll: 'All', tabPrompt: 'Prompts', tabSkill: 'Skills',
-      search: 'Search prompts or skills…',
+      searchLabel: 'Search the collection', search: 'Name or topic',
       all: 'All tags',
       empty: 'Nothing found.',
+      loading: 'Loading the collection…', results: '{count} items',
       back: 'Back to list',
       typePrompt: 'Prompt', typeSkill: 'Skill',
       featured: 'Featured',
@@ -88,12 +98,19 @@
     get: (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
   };
-  let lang = store.get('lang', 'fa');
-  let theme = document.documentElement.dataset.theme || 'light';
+  const root = document.documentElement;
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  const savedTheme = store.get('theme', '');
+  let followsSystem = savedTheme !== 'light' && savedTheme !== 'dark';
+  let lang = root.lang;
+  let theme = root.dataset.theme;
   let items = [];
+  let catalogState = 'loading';
   let tab = 'all';
   let query = '';
   let activeTag = '';
+  let comparePosition = 50;
+  let firstHero = true;
 
   const $app = document.getElementById('app');
   const t = (k) => I18N[lang][k] || k;
@@ -101,12 +118,12 @@
   const tagsOf = (p) => { const v = pick(p.tags); return Array.isArray(v) ? v : []; };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (n) => new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US').format(n);
+  const count = (type) => items.filter((p) => p.type === type).length;
   const fmtDate = (d) => {
     if (!d) return '';
     const dt = new Date(d);
     return isNaN(dt) ? d : new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR-u-ca-persian' : 'en-US', { dateStyle: 'medium' }).format(dt);
   };
-  const hue = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
   const typeLabel = (type) => (type === 'skill' ? t('typeSkill') : t('typePrompt'));
 
   const ICON = {
@@ -121,32 +138,48 @@
   };
 
   /* ---------- chrome (lang / theme) ---------- */
+  function applyTheme() {
+    root.dataset.theme = theme;
+    const dark = theme === 'dark';
+    const button = document.getElementById('themeBtn');
+    const action = t(dark ? 'useLightTheme' : 'useDarkTheme');
+    button.querySelector('.theme-label').textContent = t(dark ? 'lightTheme' : 'darkTheme');
+    button.setAttribute('aria-label', action);
+    button.title = action;
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#131916' : '#f7f6f0';
+  }
+
   function applyChrome() {
-    const h = document.documentElement;
-    h.lang = lang; h.dir = lang === 'fa' ? 'rtl' : 'ltr'; h.dataset.theme = theme;
-    document.getElementById('langBtn').textContent = lang === 'fa' ? 'EN' : 'فا';
+    root.lang = lang;
+    root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    const button = document.getElementById('langBtn');
+    button.textContent = lang === 'fa' ? 'EN' : 'فا';
+    button.setAttribute('aria-label', t('changeLanguage'));
     document.title = t('siteName');
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#090b14' : '#6d5efc';
+    applyTheme();
   }
   document.getElementById('langBtn').addEventListener('click', () => {
     lang = lang === 'fa' ? 'en' : 'fa'; store.set('lang', lang); activeTag = ''; applyChrome(); render();
   });
   document.getElementById('themeBtn').addEventListener('click', () => {
-    theme = theme === 'dark' ? 'light' : 'dark'; store.set('theme', theme); applyChrome();
+    followsSystem = false;
+    theme = theme === 'dark' ? 'light' : 'dark';
+    store.set('theme', theme);
+    applyTheme();
+  });
+  systemTheme.addEventListener('change', (event) => {
+    if (!followsSystem) return;
+    theme = event.matches ? 'dark' : 'light';
+    applyTheme();
   });
 
   /* ---------- list view ---------- */
-  function coverHTML(p) {
-    return `<div class="cover" style="--h:${hue(p.slug)}">${p.type === 'prompt' ? ICON.prompt : ICON.skill}<span class="ln"></span><span class="ln"></span><span class="ln"></span></div>`;
-  }
-
   function cardHTML(p) {
     const tags = tagsOf(p).slice(0, 3).map((x) => `<span class="tag">${esc(x)}</span>`).join('');
     const media = p.image
       ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">`
-      : coverHTML(p);
+      : `<div class="cover">${p.type === 'prompt' ? ICON.prompt : ICON.skill}</div>`;
     return `
       <a class="card" href="#/${p.type}/${encodeURIComponent(p.slug)}">
         <div class="thumb">${media}
@@ -163,88 +196,154 @@
   }
 
   function compareHTML() {
+    const sizes = '(min-width: 1280px) 648px, (min-width: 900px) 53vw, 92vw';
     return `
-      <div class="compare" id="cmp" role="group" aria-label="${t('slider')}">
-        <img src="assets/hero-before.jpg" alt="" decoding="async">
-        <img class="after" src="assets/hero-after.jpg" alt="" decoding="async">
-        <span class="tagl b">${t('before')}</span><span class="tagl a">${t('after')}</span>
-        <div class="handle"><span class="knob">${ICON.knob}</span></div>
-        <input type="range" min="0" max="100" value="50" aria-label="${t('slider')}">
+      <div class="compare app-frame" data-visual role="group" aria-label="${t('slider')}">
+        <img src="assets/low-light-before.jpg"
+          srcset="assets/low-light-before-720.jpg 720w, assets/low-light-before.jpg 1440w"
+          sizes="${sizes}" width="1440" height="960" alt="${t('comparisonImage')}" decoding="async">
+        <img class="after" src="assets/low-light-after.jpg"
+          srcset="assets/low-light-after-720.jpg 720w, assets/low-light-after.jpg 1440w"
+          sizes="${sizes}" width="1440" height="960" alt="" decoding="async">
+        <span class="tagl b" dir="auto">${t('before')}</span>
+        <span class="tagl a" dir="auto">${t('after')}</span>
+        <div class="handle" aria-hidden="true"><span class="knob">${ICON.knob}</span></div>
+        <input id="comparison" type="range" min="0" max="100" value="${comparePosition}" aria-label="${t('slider')}">
       </div>`;
   }
 
-  function mountCompare() {
-    const box = document.getElementById('cmp');
-    if (!box) return;
-    const input = box.querySelector('input');
-    const set = (v) => box.style.setProperty('--pos', v + '%');
-    input.addEventListener('input', () => set(input.value));
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // small intro sweep so people notice it is interactive
-    let start; const from = 92, to = 50, dur = 1100;
-    const step = (ts) => {
-      start = start || ts;
-      const k = Math.min((ts - start) / dur, 1), e = 1 - Math.pow(1 - k, 3);
-      const v = from + (to - from) * e;
-      input.value = v; set(v);
-      if (k < 1) requestAnimationFrame(step);
-    };
-    set(from); requestAnimationFrame(step);
+  function updateComparison(input) {
+    comparePosition = input.valueAsNumber;
+    input.parentElement.style.setProperty('--pos', `${comparePosition}%`);
+    const percent = new Intl.NumberFormat(lang, { style: 'percent' }).format((100 - comparePosition) / 100);
+    input.setAttribute('aria-valuetext', t('comparisonAmount').replace('{percent}', percent));
   }
 
-  function renderList() {
-    const inTab = items.filter((p) => tab === 'all' || p.type === tab);
-    const allTags = [...new Set(inTab.flatMap(tagsOf))];
-    if (activeTag && !allTags.includes(activeTag)) activeTag = '';
-    const q = query.trim().toLowerCase();
-    const shown = inTab.filter((p) => {
-      if (activeTag && !tagsOf(p).includes(activeTag)) return false;
-      if (!q) return true;
-      return [pick(p.title), pick(p.summary), ...tagsOf(p)].join(' ').toLowerCase().includes(q);
-    });
-    const count = (type) => items.filter((p) => p.type === type).length;
-    const tabBtn = (id, label, n) => `<button class="tab ${tab === id ? 'on' : ''}" data-tab="${id}" type="button" role="tab" aria-selected="${tab === id}">${label}<small>${num(n)}</small></button>`;
+  function renderHome() {
+    const tabButton = (type, label) => `
+      <button class="tab" data-tab="${type}" type="button">
+        ${t(label)}<small hidden></small>
+      </button>`;
 
     $app.innerHTML = `
-      <section class="hero">
-        <div>
-          <span class="eyebrow">${t('eyebrow')}</span>
-          <h1>${t('heroTitle')}</h1>
-          <p>${t('heroText')}</p>
-          <div class="hero-stats">
-            <div class="stat"><b>${num(count('prompt'))}</b><span>${t('statPrompts')}</span></div>
-            <div class="stat"><b>${num(count('skill'))}</b><span>${t('statSkills')}</span></div>
-            <div class="stat"><b>${num(2)}</b><span>${t('statLangs')}</span></div>
+      <section class="hero" aria-labelledby="heroTitle"${firstHero ? ' data-enter' : ''}>
+        <div class="hero-copy">
+          <h1 id="heroTitle">${t('siteName')}</h1>
+          <p class="hero-description">${t('heroText')}</p>
+          <p id="collectionSummary" class="hero-facts"></p>
+          <div class="hero-actions">
+            <button type="button" class="btn primary" data-browse="prompt">${t('browsePrompts')}</button>
+            <button type="button" class="btn" data-browse="skill">${t('browseSkills')}</button>
           </div>
         </div>
         ${compareHTML()}
       </section>
-      <div class="toolbar">
-        <div class="tabs" role="tablist">
-          ${tabBtn('all', t('tabAll'), items.length)}${tabBtn('prompt', t('tabPrompt'), count('prompt'))}${tabBtn('skill', t('tabSkill'), count('skill'))}
+      <section class="library" aria-labelledby="libraryTitle">
+        <h2 id="libraryTitle" tabindex="-1">${t('libraryTitle')}</h2>
+        <div class="toolbar">
+          <div class="tabs" role="group" aria-label="${t('typeFilter')}">
+            ${tabButton('all', 'tabAll')}${tabButton('prompt', 'tabPrompt')}${tabButton('skill', 'tabSkill')}
+          </div>
+          <div class="search-control">
+            <label for="q">${t('searchLabel')}</label>
+            <div class="search-wrap">
+              ${ICON.search}<input id="q" class="search" type="search" placeholder="${t('search')}" value="${esc(query)}" autocomplete="off">
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="${t('tagFilter')}" hidden></div>
         </div>
-        <div class="search-wrap">${ICON.search}<input id="q" class="search" type="search" placeholder="${t('search')}" value="${esc(query)}" autocomplete="off"></div>
-        <div class="chips">
-          <button class="chip ${activeTag ? '' : 'on'}" data-tag="" type="button">${t('all')}</button>
-          ${allTags.map((g) => `<button class="chip ${g === activeTag ? 'on' : ''}" data-tag="${esc(g)}" type="button">${esc(g)}</button>`).join('')}
-        </div>
-      </div>
-      <div class="grid" id="grid">${shown.length ? shown.map(cardHTML).join('') : `<p class="empty">${t('empty')}</p>`}</div>`;
+        <p id="catalogStatus" class="sr-only" role="status"></p>
+        <div class="grid" id="grid"></div>
+      </section>`;
 
-    mountCompare();
-    $app.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; renderList(); }));
-    $app.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { activeTag = b.dataset.tag; renderList(); }));
-    document.getElementById('q').addEventListener('input', (e) => {
-      query = e.target.value;
-      const pos = e.target.selectionStart;
-      const grid = document.getElementById('grid');
-      const q2 = query.trim().toLowerCase();
-      const res = inTab.filter((p) => (!activeTag || tagsOf(p).includes(activeTag)) &&
-        (!q2 || [pick(p.title), pick(p.summary), ...tagsOf(p)].join(' ').toLowerCase().includes(q2)));
-      grid.innerHTML = res.length ? res.map(cardHTML).join('') : `<p class="empty">${t('empty')}</p>`;
-      e.target.setSelectionRange(pos, pos);
-    });
+    firstHero = false;
+    updateComparison(document.getElementById('comparison'));
+    renderCatalog();
   }
+
+  function itemsForTab() {
+    return tab === 'all' ? items : items.filter((p) => p.type === tab);
+  }
+
+  function renderCatalog() {
+    const buttons = $app.querySelectorAll('[data-tab]');
+    buttons.forEach((button) => {
+      const type = button.dataset.tab;
+      const badge = button.querySelector('small');
+      button.setAttribute('aria-pressed', type === tab);
+      badge.hidden = catalogState !== 'ready';
+      if (!badge.hidden) badge.textContent = num(type === 'all' ? items.length : count(type));
+    });
+
+    if (catalogState === 'ready') {
+      document.getElementById('collectionSummary').textContent = t('collectionSummary')
+        .replace('{prompts}', num(count('prompt'))).replace('{skills}', num(count('skill')));
+    }
+
+    const allTags = [...new Set(itemsForTab().flatMap(tagsOf))];
+    if (!allTags.includes(activeTag)) activeTag = '';
+    const chips = $app.querySelector('.chips');
+    const chip = (tag, label) => `<button class="chip" data-tag="${esc(tag)}" type="button" aria-pressed="${tag === activeTag}">${esc(label)}</button>`;
+    chips.hidden = allTags.length === 0;
+    chips.innerHTML = chips.hidden ? '' : chip('', t('all')) + allTags.map((tag) => chip(tag, tag)).join('');
+
+    renderResults();
+  }
+
+  function renderResults() {
+    const grid = document.getElementById('grid');
+    const status = document.getElementById('catalogStatus');
+    if (catalogState !== 'ready') {
+      grid.innerHTML = `<p class="empty">${t(catalogState === 'loading' ? 'loading' : 'loadError')}</p>`;
+      status.textContent = grid.textContent;
+      return;
+    }
+
+    const q = query.trim().toLowerCase();
+    const shown = itemsForTab().filter((item) => {
+      const tags = tagsOf(item);
+      return (!activeTag || tags.includes(activeTag)) &&
+        (!q || [pick(item.title), pick(item.summary), ...tags].join(' ').toLowerCase().includes(q));
+    });
+
+    grid.innerHTML = shown.length ? shown.map(cardHTML).join('') : `<p class="empty">${t('empty')}</p>`;
+    status.textContent = shown.length ? t('results').replace('{count}', num(shown.length)) : t('empty');
+  }
+
+  $app.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+
+    if (button.hasAttribute('data-browse')) {
+      tab = button.dataset.browse;
+      activeTag = '';
+      query = '';
+      document.getElementById('q').value = '';
+      renderCatalog();
+      const title = document.getElementById('libraryTitle');
+      title.focus({ preventScroll: true });
+      title.scrollIntoView({ block: 'start' });
+    } else if (button.hasAttribute('data-tab')) {
+      tab = button.dataset.tab;
+      renderCatalog();
+    } else if (button.hasAttribute('data-tag')) {
+      activeTag = button.dataset.tag;
+      $app.querySelectorAll('[data-tag]').forEach((chip) => {
+        chip.setAttribute('aria-pressed', chip.dataset.tag === activeTag);
+      });
+      renderResults();
+    }
+  });
+
+  $app.addEventListener('input', (event) => {
+    const input = event.target;
+    if (input.id === 'comparison') {
+      updateComparison(input);
+    } else if (input.id === 'q') {
+      query = input.value;
+      renderResults();
+    }
+  });
 
   /* ---------- detail view ---------- */
   const linkBtn = (href, label, cls = '', icon = ICON.ext) =>
@@ -309,14 +408,36 @@
   function render() {
     const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean);
     document.title = t('siteName');
-    if (parts.length >= 2) renderDetail(parts[0], parts[1]); else renderList();
+    if (parts.length < 2) {
+      renderHome();
+    } else if (catalogState === 'ready') {
+      renderDetail(parts[0], parts[1]);
+    } else {
+      $app.innerHTML = `<p class="empty" role="status">${t(catalogState === 'loading' ? 'loading' : 'loadError')}</p>`;
+    }
   }
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', () => {
+    render();
+    if (location.hash === '#/') window.scrollTo(0, 0);
+  });
+  document.querySelector('.brand').addEventListener('click', () => {
+    if (location.hash === '#/') window.scrollTo(0, 0);
+  });
 
   /* ---------- boot ---------- */
   applyChrome();
+  render();
   fetch('items.json', { cache: 'no-cache' })
-    .then((r) => r.json())
-    .then((d) => { items = d.items || []; render(); })
-    .catch(() => { $app.innerHTML = `<p class="empty">${t('loadError')}</p>`; });
+    .then((response) => {
+      if (!response.ok) throw new Error('Could not load the collection');
+      return response.json();
+    })
+    .then((data) => {
+      items = data.items || [];
+      catalogState = 'ready';
+    }, () => { catalogState = 'error'; })
+    .then(() => {
+      if (document.getElementById('grid')) renderCatalog();
+      else render();
+    });
 })();
