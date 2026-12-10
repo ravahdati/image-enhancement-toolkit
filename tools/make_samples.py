@@ -68,26 +68,6 @@ def degrade(img: Image.Image) -> Image.Image:
     return Image.open(io.BytesIO(buf.getvalue())).convert("RGB")
 
 
-def product() -> Image.Image:
-    img = Image.new("RGB", (W, H))
-    px = ImageDraw.Draw(img)
-    for y in range(H):  # uneven grey studio backdrop
-        v = int(196 - 22 * y / H)
-        px.line([(0, y), (W, y)], fill=(v, v, v + 3))
-    sh = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(sh).ellipse([330, 470, 640, 520], fill=120)
-    sh = sh.filter(ImageFilter.GaussianBlur(14))
-    img.paste((70, 70, 75), mask=sh)
-    px = ImageDraw.Draw(img)
-    px.rounded_rectangle([430, 190, 520, 250], 10, fill=(40, 40, 46))        # cap
-    px.rounded_rectangle([420, 245, 530, 500], 26, fill=(32, 110, 160))      # bottle
-    px.rounded_rectangle([436, 300, 514, 420], 8, fill=(245, 245, 240))      # label
-    px.text((452, 336), "AQUA", font=font(17), fill=(32, 110, 160))
-    px.text((452, 362), "250 ml", font=font(13), fill=(80, 80, 80))
-    px.rectangle([434, 260, 444, 480], fill=(120, 190, 225))                 # highlight
-    return img
-
-
 def run(*args):
     subprocess.run([sys.executable, *map(str, args)], check=True, stdout=subprocess.DEVNULL)
 
@@ -109,23 +89,6 @@ def side_by_side(a: Image.Image, b: Image.Image, la="Before", lb="After") -> Ima
     return out
 
 
-def two_panels(a: Image.Image, b: Image.Image, la="Before", lb="After") -> Image.Image:
-    """16:9 card: two centre-cropped panels side by side (for centred subjects)."""
-    pw, h = 477, 540
-    def crop(im):
-        im = im.resize((h, h), Image.LANCZOS) if im.width == im.height else im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
-        x = (im.width - pw) // 2
-        return im.crop((x, 0, x + pw, h))
-    out = Image.new("RGB", (960, h), (255, 255, 255))
-    out.paste(crop(a), (0, 0))
-    out.paste(crop(b), (pw + 6, 0))
-    d = ImageDraw.Draw(out)
-    for x, label in ((14, la), (pw + 20, lb)):
-        d.rounded_rectangle([x, 14, x + 24 + 15 * len(label), 52], 10, fill=(0, 0, 0))
-        d.text((x + 12, 20), label, font=font(22), fill=(255, 255, 255))
-    return out
-
-
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -141,11 +104,6 @@ def main():
         after.save(assets / "hero-after.jpg", quality=84, optimize=True)
         side_by_side(before, after).save(ROOT / "skills/image-enhancer/preview.jpg", quality=84, optimize=True)
 
-        prod = product()
-        prod.save(tmp / "bottle.jpg", quality=92)
-        run(ROOT / "skills/product-photo-prep/scripts/prepare_product.py", tmp / "bottle.jpg", "-o", tmp, "--size", "600", "--padding", "0.16", "--format", "png")
-        res = Image.open(tmp / "bottle.png").convert("RGB")
-        two_panels(prod, res).save(ROOT / "skills/product-photo-prep/preview.jpg", quality=84, optimize=True)
     print("samples written")
 
 

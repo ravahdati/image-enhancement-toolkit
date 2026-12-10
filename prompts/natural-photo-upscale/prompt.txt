@@ -1,0 +1,49 @@
+Enhance and upscale this photo to maximum quality while
+keeping it 100% natural and true to the original; use the
+uploaded image as the ONLY source — do NOT regenerate,
+reinterpret, or redraw any part of it.
+
+Identity preservation: preserve 100% facial identity and
+natural facial structure for all subjects — absolutely no
+changes to face shape, lips, eyes, eyebrows, nose, jawline,
+or facial proportions. Keep hair, hairstyle, beard,
+clothing, pose, expression, and background exactly as in
+the original image. Do not add, remove, or move any object
+or detail.
+
+Enhancement goals:
+- Increase resolution and overall sharpness naturally, as
+  if the photo was taken with a professional full-frame
+  camera and a high-quality prime lens
+- Recover and refine fine details: individual hair strands,
+  eyelashes, eyebrows, natural skin pores and texture,
+  fabric weave and clothing texture
+- Reduce noise, compression artifacts, JPEG blockiness,
+  and pixelation without smoothing or plastic-looking skin
+- Improve micro-contrast and local clarity subtly
+- Correct softness and slight blur; restore crisp, clean
+  edges without halos or oversharpening artifacts
+- Balance exposure naturally: recover clipped highlights
+  and lift crushed shadows gently, keeping the original
+  mood and lighting direction intact
+- Keep colors and white balance exactly as the original —
+  no color grading, no saturation boost, no tone shift
+- Maintain realistic, natural skin texture at all times —
+  skin must look like real human skin, not retouched or
+  airbrushed
+
+Output: ultra-high resolution, photorealistic, natural
+photographic look, indistinguishable from a genuine
+high-end camera photo; same aspect ratio and framing as
+the original.
+
+Negative prompt: face/identity alteration, face reshaping,
+beauty filters, skin smoothing, airbrushed or plastic skin,
+de-aging, makeup addition, face-swap artifacts, changed
+hair or beard, changed clothing, changed background, added
+or removed objects, repositioned elements, CGI look,
+AI-generated appearance, painterly or illustration style,
+oversharpening halos, HDR glow, oversaturation, color
+shift, waxy texture, blur on faces, watercolor artifacts,
+distortion, warped anatomy, extra fingers or limbs, text,
+watermark, logo, vignette, film grain overlay, added noise.

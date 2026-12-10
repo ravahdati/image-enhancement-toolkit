@@ -1,37 +1,20 @@
 {
-  "type": "prompt",
   "title": {
-    "fa": "ترمیم عکس قدیمی",
-    "en": "Old Photo Restoration"
+    "fa": "ترمیم و رنگی‌سازی عکس قدیمی",
+    "en": "Old Photo Restoration and Colorization"
   },
   "summary": {
-    "fa": "خط‌وخش، لکه، پارگی و محوشدگی عکس‌های قدیمی را ترمیم کن و در صورت نیاز رنگی‌شان کن.",
-    "en": "Repair scratches, stains, tears and fading in old photos, with optional natural colorization."
+    "fa": "ترمیم خط‌وخش و آسیب‌های عکس قدیمی و رنگی‌سازی آن با رنگ‌های طبیعی و متناسب با دورهٔ عکس.",
+    "en": "Repair damage in an old photograph and colorize it with natural, era-appropriate colors."
   },
   "description": {
-    "fa": "برای عکس‌های اسکن‌شده خانوادگی و آرشیوی. پرامپت ابتدا آسیب‌ها را ترمیم می‌کند و رنگی‌سازی را به‌صورت یک گام اختیاری جدا می‌گذارد تا کنترل بیشتری داشته باشید.\n\nاگر فقط ترمیم می‌خواهید، خط مربوط به رنگی‌سازی را حذف کنید. عکس را با اسکن 600dpi یا بالاتر بدهید.",
-    "en": "For scanned family and archive photos. The prompt repairs damage first and keeps colorization as a separate optional step so you stay in control.\n\nIf you only want repair, delete the colorization line. Provide a scan of 600 dpi or higher."
+    "fa": "✅ کاربردهای این پرامپت\n🟠 کاهش خط‌وخش، لکه‌ها و نویز در عکس‌های قدیمی یا اسکن‌شده.\n🟠 بازسازی بخش‌های رنگ‌ورورفته یا پاره‌شده با حفظ جزئیات باقی‌ماندهٔ عکس.\n🟠 افزایش ملایم وضوح برای خواناتر شدن اجزای تصویر و حفظ بافت طبیعی پوست و چهره.\n🟠 رنگی‌سازی پوست، مو و لباس با رنگ‌های طبیعی و متناسب با دورهٔ عکس، همراه با پس‌زمینه‌ای ملایم.\n🟠 برای خروجی 4K، اگر ابزار ویرایش از آن پشتیبانی می‌کند، وضوح خروجی را جداگانه تنظیم کنید.\n🎯 مناسب برای ترمیم عکس‌های قدیمی خانوادگی، بهبود پرتره‌های کم‌کیفیت برای پروفایل و واضح‌تر کردن عکس‌هایی که نسخهٔ دانلودشدهٔ آن‌ها کیفیت پایینی دارد.",
+    "en": "✅ What this prompt helps with\n🟠 Reduce scratches, stains, and noise in old photographs or scans.\n🟠 Reconstruct faded or torn areas while preserving surviving details.\n🟠 Sharpen gently to make details easier to see while keeping natural skin texture and facial features.\n🟠 Colorize skin, hair, and clothing with natural, era-appropriate colors and give the background a soft, balanced tone.\n🟠 For a 4K result, set the output resolution separately if your editing tool supports it.\n🎯 Suitable for restoring old family photos, improving low-quality portraits for profile pictures, and sharpening photos with a low-quality downloaded copy."
   },
   "tags": {
-    "fa": [
-      "ترمیم عکس قدیمی",
-      "خط و خش",
-      "رنگی‌سازی"
-    ],
-    "en": [
-      "Restoration",
-      "Scratches",
-      "Colorize"
-    ]
+    "fa": ["ترمیم عکس", "رنگی‌سازی", "عکس قدیمی", "پرتره"],
+    "en": ["Photo restoration", "Colorization", "Old photos", "Portraits"]
   },
-  "difficulty": {
-    "fa": "متوسط",
-    "en": "Intermediate"
-  },
-  "created": "2026-12-01",
-  "files": {
-    "fa": "prompt.fa.md",
-    "en": "prompt.en.md"
-  },
-  "featured": false
+  "image": "preview.png",
+  "prompt": "Restore and enhance an old damaged photo. Remove scratches, stains, and noise. Reconstruct faded or torn areas while preserving original details. Slightly sharpen the image for better clarity, but keep it realistic. Apply natural and era-appropriate colors to skin, hair, and clothing. Use a soft, balanced background color without being too striking. The final result should look like an old photo that has been realistically restored and colorized, while respecting its original appearance."
 }

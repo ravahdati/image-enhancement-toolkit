@@ -1,0 +1,33 @@
+{
+  "title": {
+    "fa": "افزایش کیفیت تصاویر با هوش مصنوعی | Let's Enhance",
+    "en": "Let's Enhance | AI Image Upscaling and Enhancement"
+  },
+  "summary": {
+    "fa": "ابزار تحت وب برای بزرگ‌نمایی تصاویر، بهبود وضوح عکس‌های تار یا فشرده و ترمیم عکس‌های قدیمی.",
+    "en": "A browser-based tool for upscaling images, sharpening blurry or compressed photos, and restoring old photographs."
+  },
+  "description": {
+    "fa": "عکس را در مرورگر بارگذاری کنید، مدل بهبود و اندازهٔ خروجی را انتخاب کنید و پیش از دانلود، نتیجه را با تصویر اصلی مقایسه کنید. مدل Old Photo برای ترمیم و رنگی‌سازی عکس‌های قدیمی طراحی شده و خروجی آن حدود یک مگاپیکسل است. اگر تصویر بزرگ‌تری می‌خواهید، می‌توانید عکس ترمیم‌شده را در مرحله‌ای جداگانه بزرگ‌نمایی کنید.",
+    "en": "Upload a photo in your browser, choose an enhancement model and output size, and compare the result with the original before downloading. The Old Photo model repairs and colorizes aged photographs and outputs about one megapixel. For a larger image, upscale the restored photo in a separate step."
+  },
+  "url": "https://letsenhance.io/",
+  "features": {
+    "fa": [
+      "📐 بزرگ‌نمایی تا ۱۶ برابر در هر بُعد با مدل Precise در طرح‌های پولی، تا سقف رزولوشن طرح انتخابی.",
+      "🔍 کاهش تاری، نویز، پیکسلی‌شدن و آثار فشرده‌سازی در تصاویر کم‌کیفیت.",
+      "🖼️ ترمیم خط‌وخش و بخش‌های رنگ‌ورورفته در عکس‌های قدیمی، با امکان رنگی‌سازی عکس‌های سیاه‌وسفید.",
+      "🎨 بازسازی جزئیات هنگام بزرگ‌نمایی و تنظیم رنگ و تون تصویر با ابزارهای بهبود."
+    ],
+    "en": [
+      "📐 Enlarge each dimension by up to 16× with Precise on paid plans, subject to the plan’s output resolution limit.",
+      "🔍 Reduce blur, noise, pixelation, and compression artifacts in low-quality images.",
+      "🖼️ Repair scratches and fading in old photos and optionally colorize black-and-white images.",
+      "🎨 Reconstruct detail during upscaling and adjust color and tone with enhancement tools."
+    ]
+  },
+  "tags": {
+    "fa": ["بهبود تصویر", "افزایش رزولوشن", "رفع تاری", "ترمیم عکس"],
+    "en": ["Image enhancement", "Upscaling", "Deblurring", "Photo restoration"]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "title": {
+    "fa": "رمینی (Remini)",
+    "en": "Remini"
+  },
+  "summary": {
+    "fa": "ابزار هوش مصنوعی برای بهبود وضوح عکس‌های تار و کم‌کیفیت، ترمیم عکس‌های قدیمی و واضح‌تر کردن چهره‌ها.",
+    "en": "An AI tool for sharpening blurry and low-quality images, restoring old photos, and improving facial clarity."
+  },
+  "description": {
+    "fa": "طبق راهنمای Remini، برای بهبود عکس در نسخهٔ وب باید حساب بسازید، اشتراک فعال کنید و عکس را بارگذاری کنید. نتیجه به کیفیت عکس اولیه بستگی دارد. هوش مصنوعی ممکن است جزئیات مبهم چهره را طوری بازسازی کند که با عکس اصلی تفاوت داشته باشند.",
+    "en": "According to Remini’s guide, using the web enhancer requires an account and an active subscription. Once set up, you can upload a photo in your browser. The result depends on the source image, and AI may reconstruct unclear facial details differently from the original."
+  },
+  "url": "https://remini.ai/",
+  "features": {
+    "fa": [
+      "کاهش تاری و افزایش وضوح لبه‌ها و جزئیات",
+      "ترمیم عکس‌های قدیمی و اسکن‌شده",
+      "بهبود وضوح اجزای چهره در عکس‌های پرتره",
+      "کاهش نویز و دانه‌دانه بودن تصویر",
+      "تنظیم جداگانهٔ بهبود چهره و پس‌زمینه در نسخهٔ وب"
+    ],
+    "en": [
+      "Reduce blur and sharpen edges and fine details",
+      "Restore old and scanned photos",
+      "Make facial features clearer in portraits",
+      "Reduce image noise and grain",
+      "Adjust face and background enhancement separately in Remini Web"
+    ]
+  },
+  "tags": {
+    "fa": ["بهبود تصویر", "رفع تاری", "ترمیم عکس", "پرتره"],
+    "en": ["Image enhancement", "Deblurring", "Photo restoration", "Portraits"]
+  }
+}

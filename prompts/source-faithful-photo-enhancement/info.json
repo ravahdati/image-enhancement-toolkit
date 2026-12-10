@@ -1,0 +1,20 @@
+{
+  "title": {
+    "fa": "افزایش کیفیت عکس با حفظ جزئیات اصلی",
+    "en": "Source-Faithful Photo Enhancement"
+  },
+  "summary": {
+    "fa": "پرامپتی برای افزایش وضوح و کاهش نویز و آثار فشرده‌سازی، با تأکید بر وفاداری به محتوای عکس اصلی.",
+    "en": "A prompt for sharpening and enlarging photos, reducing noise and compression artifacts, and preserving the source image’s content."
+  },
+  "description": {
+    "fa": "🛠️ کاربردهای این پرامپت\n🔍 افزایش وضوح لبه‌ها و جزئیات ریز، از بافت پوست و مو تا تار و پود پارچه و رگه‌های چوب.\n🧹 کاهش نویز حسگر، آثار فشرده‌سازی JPEG و پله‌پله شدن رنگ‌ها، با تأکید بر حفظ بافت طبیعی سطوح.\n🌗 اصلاح ملایم تاری، نور و کنتراست موضعی در بخش‌هایی که هنوز جزئیات دارند، با حفظ رنگ‌ها و جهت نور اصلی.\n🔤 حفظ هویت و حالت چهره‌ها، متن‌ها و لوگوها، همراه با ترکیب‌بندی، نسبت تصویر و پرسپکتیو اصلی.\n🎯 مناسب برای عکس‌های کمی تار یا فشرده، پرتره‌ها و عکس‌های محصول یا تابلو که جزئیات کوچک و نوشته‌ها در آن‌ها اهمیت دارند.",
+    "en": "🛠️ What this prompt helps with\n🔍 Sharpen edges and clarify fine details, from skin and hair texture to fabric weave and wood grain.\n🧹 Reduce sensor noise, JPEG compression artifacts, and color banding while retaining natural surface texture.\n🌗 Correct mild blur, exposure, and local contrast where detail remains, while keeping the original colors and lighting direction.\n🔤 Preserve faces and expressions, text and logos, and the original composition, aspect ratio, and perspective.\n🎯 Suitable for slightly blurry or compressed photos, portraits, and images of products or signs where small details and lettering matter."
+  },
+  "tags": {
+    "fa": ["بهبود تصویر", "افزایش وضوح", "کاهش نویز", "حفظ جزئیات"],
+    "en": ["Image enhancement", "Sharpening", "Noise reduction", "Detail preservation"]
+  },
+  "promptFile": "prompt.txt",
+  "image": "preview.png"
+}

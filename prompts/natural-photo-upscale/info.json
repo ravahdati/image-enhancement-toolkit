@@ -1,0 +1,19 @@
+{
+  "title": {
+    "fa": "بهترین پرامپت افزایش کیفیت تاریخ",
+    "en": "The Best Photo Enhancement Prompt of All Time"
+  },
+  "summary": {
+    "fa": "پرامپتی برای افزایش وضوح و رزولوشن عکس با تأکید بر حفظ هویت افراد، رنگ‌ها و کادر اصلی.",
+    "en": "A prompt for increasing photo resolution and clarity while preserving identity, colors, and framing."
+  },
+  "description": {
+    "fa": "✅ کاربردهای این پرامپت\n🟠 افزایش رزولوشن و وضوح عکس با استفاده از همان تصویر ورودی و حفظ کادر و نسبت تصویر.\n🟠 حفظ هویت و حالت چهره، فرم اجزای صورت، مدل مو، ریش، لباس و پس‌زمینه.\n🟠 واضح‌تر کردن جزئیاتی مثل تار مو، مژه و بافت پارچه، با تأکید بر حفظ بافت طبیعی پوست.\n🟠 کاهش نویز و آثار فشرده‌سازی JPEG و اصلاح تاری ملایم، بدون ایجاد هاله در لبه‌ها.\n🟠 تنظیم ملایم روشنایی و سایه‌ها با حفظ جهت نور، رنگ‌ها و تراز سفیدی عکس اصلی.\n🎯 مناسب برای بهبود پرتره‌ها، عکس‌های خانوادگی و تصاویر فشرده‌ای که می‌خواهید واضح‌تر شوند و ظاهر اصلی‌شان را حفظ کنند.",
+    "en": "✅ What this prompt helps with\n🟠 Increase resolution and clarity using the supplied photo while keeping its framing and aspect ratio.\n🟠 Preserve identity, expression, facial proportions, hairstyle, facial hair, clothing, and background.\n🟠 Clarify details such as individual hairs, eyelashes, and fabric weave while retaining natural skin texture.\n🟠 Reduce noise and JPEG compression artifacts and correct slight blur without introducing edge halos.\n🟠 Balance highlights and shadows gently while keeping the original lighting direction, colors, and white balance.\n🎯 Suitable for portraits, family photos, and compressed images that need more clarity while retaining their original look."
+  },
+  "tags": {
+    "fa": ["بهبود تصویر", "افزایش رزولوشن", "حفظ هویت چهره", "کاهش نویز"],
+    "en": ["Image enhancement", "Upscaling", "Identity preservation", "Noise reduction"]
+  },
+  "promptFile": "prompt.txt"
+}

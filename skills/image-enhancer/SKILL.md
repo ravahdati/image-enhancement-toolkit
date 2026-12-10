@@ -5,7 +5,7 @@ description: Enhance, upscale, denoise, sharpen and color-correct photos locally
 
 # Image Enhancer
 
-Non-generative enhancement: it improves what is already in the image and never invents content. For heavy restoration (tears, missing areas, colorizing) use a generative image tool with the prompts in `prompts/` instead.
+Non-generative enhancement: it improves what is already in the image and never invents content. For heavy restoration (tears, missing areas, colorizing), use a generative image tool.
 
 ## Workflow
 

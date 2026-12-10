@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Scans prompts/* and skills/*, validates each info.json and builds dist/:
+ * Scans prompts/*, skills/* and sites/*, validates each info.json and builds dist/:
  *   dist/                       <- contents of site/
  *   dist/items.json             <- generated list (what the website reads)
  *   dist/items/<type>/<slug>/   <- preview image of each item
  *   dist/downloads/<slug>.zip   <- one zip per skill
  *
- * The website is link-driven: every item links to its files on GitHub.
+ * The catalog uses the folder names for item types and slugs.
  */
 const fs = require('fs');
 const path = require('path');
@@ -17,7 +17,6 @@ const SITE = path.join(ROOT, 'site');
 const DIST = path.join(ROOT, 'dist');
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
 
-const warn = (m) => console.warn('⚠️  ' + m);
 const fail = (m) => { console.error('❌ ' + m); process.exitCode = 1; };
 const IMAGE_EXT = ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif'];
 
@@ -27,25 +26,37 @@ const tree = (rel) => `${CFG.repo}/tree/${CFG.branch}/${rel}`;
 const TYPES = [
   { type: 'prompt', dir: 'prompts' },
   { type: 'skill', dir: 'skills' },
+  { type: 'site', dir: 'sites' },
 ];
 
-function findImage(dir, wanted) {
-  if (wanted && fs.existsSync(path.join(dir, wanted))) return wanted;
-  return fs.readdirSync(dir).find((f) => /^preview\./i.test(f) && IMAGE_EXT.includes(path.extname(f).toLowerCase())) || null;
+function itemFile(dir, name) {
+  if (typeof name !== 'string' || name.split('/').some((part) => !part || part === '.' || part === '..' || /[\\:]/.test(part))) {
+    throw new Error('file paths must be relative to the item folder');
+  }
+  const file = path.join(dir, name);
+  if (!fs.statSync(file, { throwIfNoEntry: false })?.isFile()) throw new Error(`${name} not found`);
+  if (!fs.realpathSync(file).startsWith(fs.realpathSync(dir) + path.sep)) throw new Error(`${name} is outside the item folder`);
+  return file;
+}
+
+function siteUrl(value) {
+  const url = typeof value === 'string' ? value.trim() : '';
+  if (!/^https?:\/\//i.test(url) || !URL.canParse(url)) throw new Error('"url" must be an absolute HTTP or HTTPS address');
+  return url;
 }
 
 function zipSkill(slug) {
-  const out = path.join(DIST, 'downloads', `${slug}.zip`);
+  const download = `downloads/${slug}.zip`;
+  const out = path.join(DIST, download);
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  try {
-    execFileSync('zip', ['-r', '-q', out, slug, '-x', '*/__pycache__/*', '*.pyc', '*/.DS_Store'], {
-      cwd: path.join(ROOT, 'skills'),
-    });
-    return `downloads/${slug}.zip`;
-  } catch (e) {
-    warn(`${slug}: could not create zip (is "zip" installed?)`);
-    return '';
+  const options = { cwd: path.join(ROOT, 'skills') };
+  const excluded = ['*/__pycache__', '*/__pycache__/*', '*.pyc', '*/.DS_Store'];
+  if (process.platform === 'win32') {
+    execFileSync('tar.exe', ['-a', '-cf', out, ...excluded.flatMap((pattern) => ['--exclude', pattern]), slug], options);
+  } else {
+    execFileSync('zip', ['-r', '-q', out, slug, '-x', ...excluded], options);
   }
+  return download;
 }
 
 fs.rmSync(DIST, { recursive: true, force: true });
@@ -62,54 +73,54 @@ for (const { type, dir: group } of TYPES) {
     const slug = d.name;
     const dir = path.join(base, slug);
     const id = `${group}/${slug}`;
-    const infoPath = path.join(dir, 'info.json');
-    if (!fs.existsSync(infoPath)) { warn(`${id}: info.json not found, skipped`); continue; }
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) { fail(`${id}: invalid slug`); continue; }
 
-    let info;
-    try { info = JSON.parse(fs.readFileSync(infoPath, 'utf8')); }
-    catch (e) { fail(`${id}: info.json is not valid JSON (${e.message})`); continue; }
-    if (!info.title) { fail(`${id}: "title" is required in info.json`); continue; }
+    try {
+      const info = JSON.parse(fs.readFileSync(itemFile(dir, 'info.json'), 'utf8').replace(/^\uFEFF/, ''));
+      const titles = typeof info?.title === 'string' ? [info.title] : [info?.title?.fa, info?.title?.en];
+      if (!titles.some((title) => typeof title === 'string' && title.trim())) throw new Error('"title" is required in info.json');
 
-    const links = { github: tree(id) };
+      const item = {
+        type,
+        slug,
+        title: info.title,
+        summary: info.summary,
+        description: info.description,
+        tags: info.tags,
+        difficulty: info.difficulty,
+        created: info.created,
+        featured: !!info.featured,
+        links: { github: tree(id) },
+      };
 
-    if (type === 'prompt') {
-      const files = info.files || { fa: 'prompt.fa.md', en: 'prompt.en.md' };
-      let ok = true;
-      for (const lang of ['fa', 'en']) {
-        if (!files[lang] || !fs.existsSync(path.join(dir, files[lang]))) { fail(`${id}: prompt file for "${lang}" not found`); ok = false; }
-        else links[lang] = blob(`${id}/${files[lang]}`);
+      if (type === 'prompt') {
+        if (info.prompt != null && info.promptFile != null) throw new Error('use either "prompt" or "promptFile"');
+        item.prompt = info.promptFile != null ? fs.readFileSync(itemFile(dir, info.promptFile), 'utf8').replace(/^\uFEFF/, '') : info.prompt;
+        if (typeof item.prompt !== 'string' || !item.prompt.trim()) throw new Error('a single non-empty prompt is required');
+      } else if (type === 'site') {
+        item.url = siteUrl(info.url);
+        item.features = info.features;
+      } else {
+        const entry = info.entry ?? 'SKILL.md';
+        itemFile(dir, entry);
+        item.links.entry = blob(`${id}/${entry.split('/').map(encodeURIComponent).join('/')}`);
+        item.links.download = zipSkill(slug);
+        item.installation = info.installation;
+        item.includes = info.nodes;
       }
-      if (!ok) continue;
-    } else {
-      const entry = info.entry || 'SKILL.md';
-      if (!fs.existsSync(path.join(dir, entry))) { fail(`${id}: ${entry} not found`); continue; }
-      links.entry = blob(`${id}/${entry}`);
-      links.download = zipSkill(slug);
-    }
 
-    const image = findImage(dir, info.image);
-    let imagePath = '';
-    if (image) {
-      const out = path.join(DIST, 'items', type, slug);
-      fs.mkdirSync(out, { recursive: true });
-      fs.copyFileSync(path.join(dir, image), path.join(out, image));
-      imagePath = `items/${type}/${slug}/${image}`;
+      const image = info.image || fs.readdirSync(dir).find((f) => /^preview\./i.test(f) && IMAGE_EXT.includes(path.extname(f).toLowerCase()));
+      if (image) {
+        const source = itemFile(dir, image);
+        const output = path.join(DIST, 'items', type, slug, image);
+        fs.mkdirSync(path.dirname(output), { recursive: true });
+        fs.copyFileSync(source, output);
+        item.image = `items/${type}/${slug}/${image.split('/').map(encodeURIComponent).join('/')}`;
+      }
+      list.push(item);
+    } catch (error) {
+      fail(`${id}: ${error.message}`);
     }
-
-    list.push({
-      type,
-      slug,
-      title: info.title,
-      summary: info.summary || '',
-      description: info.description || '',
-      tags: info.tags || [],
-      difficulty: info.difficulty || '',
-      created: info.created || '',
-      featured: !!info.featured,
-      includes: info.nodes || [],
-      image: imagePath,
-      links,
-    });
   }
 }
 
@@ -126,4 +137,4 @@ fs.writeFileSync(
   JSON.stringify({ generated: new Date().toISOString(), repo: CFG.repo, items: list }, null, 2)
 );
 const n = (t) => list.filter((i) => i.type === t).length;
-console.log(`✅ ${n('prompt')} prompt(s) + ${n('skill')} skill(s) built → dist/`);
+if (!process.exitCode) console.log(`✅ ${n('prompt')} prompt(s) + ${n('skill')} skill(s) + ${n('site')} site(s) built → dist/`);

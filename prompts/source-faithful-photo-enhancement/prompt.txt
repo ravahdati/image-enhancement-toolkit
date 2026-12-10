@@ -1,0 +1,32 @@
+Enhance the overall quality, sharpness, and clarity of this image while preserving every single original detail with absolute fidelity. This is a strict restoration and enhancement task, NOT a creative reinterpretation. Do not add, remove, replace, invent, or hallucinate any elements whatsoever.
+
+CORE OBJECTIVE:
+Perform a high-fidelity quality enhancement that makes the image look like it was originally captured with a professional, high-resolution camera and premium lens, while keeping the content pixel-accurate to the source. The final result must be indistinguishable from the original in terms of composition, subject matter, and details — only cleaner, sharper, and higher quality.
+
+WHAT TO ENHANCE:
+1. Resolution & Sharpness: Upscale the image intelligently. Recover fine textures such as skin pores, hair strands, fabric weave, wood grain, foliage, and surface materials. Edges should be crisp and well-defined without artificial halos, ringing artifacts, or over-sharpening.
+2. Noise & Artifact Removal: Remove digital noise, ISO grain, JPEG compression artifacts, banding, blockiness, and chromatic aberration. Denoise carefully so that real texture is preserved and the result does not look plastic, waxy, or airbrushed.
+3. Clarity & Micro-Contrast: Improve local contrast and micro-detail so the image appears naturally sharp and dimensional, with realistic depth and separation between subject and background.
+4. Color Fidelity: Keep all original colors exactly as they are. You may subtly correct color casts, restore natural saturation lost to compression, and improve tonal accuracy — but hue, palette, and color identity of every object must remain unchanged.
+5. Dynamic Range: Gently recover detail in slightly crushed shadows and clipped highlights where information still exists. Do not artificially brighten, darken, or re-light the scene. Maintain the original exposure, mood, and lighting direction.
+6. Optical Quality: Correct minor lens softness, slight motion blur, and focus imperfections where recoverable, simulating the look of a sharp prime lens with excellent optics.
+
+STRICT PRESERVATION RULES — DO NOT CHANGE:
+- Faces: identity, facial structure, expression, age, skin tone, moles, freckles, scars, wrinkles, and asymmetries must remain 100% identical. No beautification, no smoothing, no reshaping.
+- Bodies, poses, proportions, and positions of all people and objects.
+- Text, logos, signs, numbers, and writing — these must stay perfectly legible and unaltered, character for character.
+- Backgrounds, architecture, patterns, and small objects — nothing may be simplified, blurred away, or "cleaned up" into something different.
+- Composition, framing, aspect ratio, crop, and perspective.
+- Lighting direction, shadows, reflections, and highlights.
+- Artistic style, film grain character (if intentional), and the overall atmosphere of the photo.
+
+ABSOLUTELY FORBIDDEN:
+- Adding new objects, people, textures, or background elements.
+- Removing existing elements, even if they seem like flaws (unless they are clearly compression artifacts or sensor noise).
+- Changing facial features, makeup, hairstyles, or clothing details.
+- Applying beauty filters, stylization, painterly effects, or AI "reimagining."
+- Altering colors, white balance mood, or converting the tone of the image.
+- Over-smoothing skin or surfaces into an artificial, plastic appearance.
+
+OUTPUT REQUIREMENTS:
+Deliver the image at the highest possible resolution with maximum detail retention. The result should look like a technically flawless, professionally captured version of the exact same photograph — same moment, same content, same reality — simply rendered with superior optical and sensor quality. Photorealistic, natural, true-to-source. Any change beyond pure quality improvement is considered a failure of this task.

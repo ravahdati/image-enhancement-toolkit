@@ -6,39 +6,34 @@
     fa: {
       siteName: 'کیت بهبود تصویر',
       skip: 'پرش به محتوا',
-      heroText: 'برای کاهش نویز، بزرگ‌نمایی، ترمیم عکس‌های قدیمی و آماده‌سازی عکس محصول، از پرامپت‌های آماده و اسکریپت‌های پردازش تصویر استفاده کنید.',
-      collectionSummary: '{prompts} پرامپت فارسی و انگلیسی · {skills} اسکیل پایتون',
-      browsePrompts: 'مشاهدهٔ پرامپت‌ها', browseSkills: 'مشاهدهٔ اسکیل‌ها',
-      libraryTitle: 'پرامپت‌ها و اسکیل‌ها', typeFilter: 'نوع محتوا', tagFilter: 'موضوع',
+      heroText: 'پرامپت‌ها، اسکیل‌ها و سایت‌هایی برای کاهش نویز، بزرگ‌نمایی و ترمیم عکس‌ها.',
+      collectionSummary: '{prompts} پرامپت · {skills} اسکیل · {sites} سایت',
+      browsePrompts: 'مشاهدهٔ پرامپت‌ها', browseSkills: 'مشاهدهٔ اسکیل‌ها', browseSites: 'مشاهدهٔ سایت‌ها',
+      libraryTitle: 'پرامپت‌ها، اسکیل‌ها و سایت‌ها', typeFilter: 'نوع محتوا', tagFilter: 'موضوع',
       lightTheme: 'روز', darkTheme: 'شب', useLightTheme: 'تغییر به حالت روز', useDarkTheme: 'تغییر به حالت شب',
       changeLanguage: 'تغییر زبان به انگلیسی',
       comparisonImage: 'کلبه‌ای روشن کنار دریاچهٔ کوهستانی در گرگ‌ومیش',
       before: 'قبل', after: 'بعد', slider: 'مقایسهٔ تصویر قبل و بعد',
       comparisonAmount: '{percent} تصویر بهبودیافته',
-      tabAll: 'همه', tabPrompt: 'پرامپت‌ها', tabSkill: 'اسکیل‌ها',
+      tabAll: 'همه', tabPrompt: 'پرامپت‌ها', tabSkill: 'اسکیل‌ها', tabSite: 'سایت‌ها',
       searchLabel: 'جستجو در مجموعه', search: 'نام یا موضوع',
       all: 'همه تگ‌ها',
       empty: 'موردی پیدا نشد.',
       loading: 'در حال بارگذاری فهرست…', results: '{count} مورد',
       back: 'بازگشت به لیست',
-      typePrompt: 'پرامپت', typeSkill: 'اسکیل',
+      typePrompt: 'پرامپت', typeSkill: 'اسکیل', typeSite: 'سایت',
       featured: 'ویژه',
       view: 'مشاهده',
       about: 'توضیحات',
-      howTo: 'نحوه استفاده',
-      files: 'فایل‌ها',
+      installation: 'راهنمای نصب',
+      features: 'ویژگی‌های سایت',
+      promptText: 'متن پرامپت', siteUrl: 'آدرس سایت',
+      copyPrompt: 'کپی پرامپت', copyUrl: 'کپی آدرس سایت',
+      copied: 'کپی شد.', copyFailed: 'متن انتخاب شد. برای کپی از مرورگر یا صفحه‌کلید استفاده کنید.',
       preview: 'تصویر نمونه',
       includes: 'شامل',
-      openFa: 'باز کردن پرامپت فارسی', openEn: 'باز کردن پرامپت انگلیسی',
       folder: 'مشاهده در گیت‌هاب',
       download: 'دانلود اسکیل (zip)', entry: 'مشاهده SKILL.md',
-      fileFa: 'پرامپت فارسی', fileEn: 'پرامپت انگلیسی', fileSkill: 'فایل SKILL.md', fileZip: 'پوشه کامل (zip)',
-      p1: 'پرامپت را در {link} باز کنید.',
-      p2: 'با دکمه Copy روی باکس کد، متن را کپی کنید.',
-      p3: 'عکس خود را در ابزار هوش مصنوعی (ChatGPT، Gemini، Claude و …) بارگذاری و پرامپت را پیست کنید.',
-      s1: 'فایل zip اسکیل را از دکمه بالا دانلود و از حالت فشرده خارج کنید.',
-      s2: 'پوشه را در مسیر skills ابزارتان کپی کنید (یا در Claude از بخش Skills آپلود کنید).',
-      s3: 'از Claude بخواهید عکس شما را بهبود دهد؛ اسکیل خودکار فعال می‌شود. جزئیات در {link}.',
       notFound: 'این مورد پیدا نشد.',
       loadError: 'خطا در بارگذاری لیست.',
       footer: 'کیت بهبود تصویر · لایسنس MIT',
@@ -50,39 +45,34 @@
     en: {
       siteName: 'Image Enhancement Toolkit',
       skip: 'Skip to content',
-      heroText: 'Use ready-made prompts and image processing scripts to reduce noise, upscale images, restore old photos, and prepare product shots.',
-      collectionSummary: '{prompts} bilingual prompts · {skills} Python skills',
-      browsePrompts: 'Browse prompts', browseSkills: 'Browse skills',
-      libraryTitle: 'Prompts and skills', typeFilter: 'Content type', tagFilter: 'Topic',
+      heroText: 'Prompts, skills, and websites for denoising, upscaling, and restoring photos.',
+      collectionSummary: '{prompts} prompts · {skills} skills · {sites} websites',
+      browsePrompts: 'Browse prompts', browseSkills: 'Browse skills', browseSites: 'Browse websites',
+      libraryTitle: 'Prompts, skills, and websites', typeFilter: 'Content type', tagFilter: 'Topic',
       lightTheme: 'Day', darkTheme: 'Night', useLightTheme: 'Switch to day mode', useDarkTheme: 'Switch to night mode',
       changeLanguage: 'Switch language to Persian',
       comparisonImage: 'A lit cabin on a mountain lake at dusk',
       before: 'Before', after: 'After', slider: 'Before and after comparison',
       comparisonAmount: '{percent} enhanced image',
-      tabAll: 'All', tabPrompt: 'Prompts', tabSkill: 'Skills',
+      tabAll: 'All', tabPrompt: 'Prompts', tabSkill: 'Skills', tabSite: 'Websites',
       searchLabel: 'Search the collection', search: 'Name or topic',
       all: 'All tags',
       empty: 'Nothing found.',
       loading: 'Loading the collection…', results: '{count} items',
       back: 'Back to list',
-      typePrompt: 'Prompt', typeSkill: 'Skill',
+      typePrompt: 'Prompt', typeSkill: 'Skill', typeSite: 'Website',
       featured: 'Featured',
       view: 'View',
       about: 'About',
-      howTo: 'How to use',
-      files: 'Files',
+      installation: 'Installation guide',
+      features: 'Website features',
+      promptText: 'Prompt text', siteUrl: 'Website URL',
+      copyPrompt: 'Copy prompt', copyUrl: 'Copy website URL',
+      copied: 'Copied.', copyFailed: 'Text selected. Use your browser or keyboard to copy it.',
       preview: 'Sample image',
       includes: 'Includes',
-      openFa: 'Open Persian prompt', openEn: 'Open English prompt',
       folder: 'View on GitHub',
       download: 'Download skill (zip)', entry: 'View SKILL.md',
-      fileFa: 'Persian prompt', fileEn: 'English prompt', fileSkill: 'SKILL.md file', fileZip: 'Full folder (zip)',
-      p1: 'Open the prompt on {link}.',
-      p2: 'Click the Copy button on the code box to copy the text.',
-      p3: 'Upload your image in an AI tool (ChatGPT, Gemini, Claude, …) and paste the prompt.',
-      s1: 'Download the skill zip with the button above and unzip it.',
-      s2: 'Copy the folder into your tool’s skills directory (or upload it from Claude’s Skills settings).',
-      s3: 'Ask Claude to enhance your photo; the skill activates automatically. Details in {link}.',
       notFound: 'Item not found.',
       loadError: 'Could not load the list.',
       footer: 'Image Enhancement Toolkit · MIT License',
@@ -114,7 +104,10 @@
 
   const $app = document.getElementById('app');
   const t = (k) => I18N[lang][k] || k;
-  const pick = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v[lang] ?? v.en ?? v.fa ?? '' : v ?? '');
+  const pick = (v) => {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return v ?? '';
+    return [v[lang], v.en, v.fa].find((text) => typeof text === 'string' ? text.trim() : text?.length) ?? '';
+  };
   const tagsOf = (p) => { const v = pick(p.tags); return Array.isArray(v) ? v : []; };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (n) => new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US').format(n);
@@ -124,9 +117,11 @@
     const dt = new Date(d);
     return isNaN(dt) ? d : new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR-u-ca-persian' : 'en-US', { dateStyle: 'medium' }).format(dt);
   };
-  const typeLabel = (type) => (type === 'skill' ? t('typeSkill') : t('typePrompt'));
+  const typeLabels = { prompt: 'typePrompt', skill: 'typeSkill', site: 'typeSite' };
+  const typeLabel = (type) => t(typeLabels[type]);
 
   const ICON = {
+    site: '<svg class="ico" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>',
     prompt: '<svg class="ico" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
     skill: '<svg class="ico" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -179,7 +174,7 @@
     const tags = tagsOf(p).slice(0, 3).map((x) => `<span class="tag">${esc(x)}</span>`).join('');
     const media = p.image
       ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">`
-      : `<div class="cover">${p.type === 'prompt' ? ICON.prompt : ICON.skill}</div>`;
+      : `<div class="cover">${ICON[p.type]}</div>`;
     return `
       <a class="card" href="#/${p.type}/${encodeURIComponent(p.slug)}">
         <div class="thumb">${media}
@@ -188,8 +183,8 @@
         </div>
         <div class="card-body">
           <h3>${esc(pick(p.title))}</h3>
-          <p>${esc(pick(p.summary))}</p>
-          <div class="tags">${tags}</div>
+          ${pick(p.summary) ? `<p>${esc(pick(p.summary))}</p>` : ''}
+          ${tags ? `<div class="tags">${tags}</div>` : ''}
           <div class="card-foot"><span>${esc(pick(p.difficulty))}</span><span class="go">${t('view')} ${ICON.arrow}</span></div>
         </div>
       </a>`;
@@ -234,6 +229,7 @@
           <div class="hero-actions">
             <button type="button" class="btn primary" data-browse="prompt">${t('browsePrompts')}</button>
             <button type="button" class="btn" data-browse="skill">${t('browseSkills')}</button>
+            <button type="button" class="btn" data-browse="site">${t('browseSites')}</button>
           </div>
         </div>
         ${compareHTML()}
@@ -242,7 +238,7 @@
         <h2 id="libraryTitle" tabindex="-1">${t('libraryTitle')}</h2>
         <div class="toolbar">
           <div class="tabs" role="group" aria-label="${t('typeFilter')}">
-            ${tabButton('all', 'tabAll')}${tabButton('prompt', 'tabPrompt')}${tabButton('skill', 'tabSkill')}
+            ${tabButton('all', 'tabAll')}${tabButton('prompt', 'tabPrompt')}${tabButton('skill', 'tabSkill')}${tabButton('site', 'tabSite')}
           </div>
           <div class="search-control">
             <label for="q">${t('searchLabel')}</label>
@@ -277,7 +273,7 @@
 
     if (catalogState === 'ready') {
       document.getElementById('collectionSummary').textContent = t('collectionSummary')
-        .replace('{prompts}', num(count('prompt'))).replace('{skills}', num(count('skill')));
+        .replace('{prompts}', num(count('prompt'))).replace('{skills}', num(count('skill'))).replace('{sites}', num(count('site')));
     }
 
     const allTags = [...new Set(itemsForTab().flatMap(tagsOf))];
@@ -314,7 +310,9 @@
     const button = event.target.closest('button');
     if (!button) return;
 
-    if (button.hasAttribute('data-browse')) {
+    if (button.hasAttribute('data-copy')) {
+      copyDetailValue(button);
+    } else if (button.hasAttribute('data-browse')) {
       tab = button.dataset.browse;
       activeTag = '';
       query = '';
@@ -346,8 +344,70 @@
   });
 
   /* ---------- detail view ---------- */
-  const linkBtn = (href, label, cls = '', icon = ICON.ext) =>
-    `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}${icon}</a>`;
+  const linkBtn = (href, label, icon = ICON.ext) =>
+    `<a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}${icon}</a>`;
+
+  function copyActions(label) {
+    return `<div class="copy-actions">
+      <button class="btn primary" type="button" data-copy>${t(label)}</button>
+      <span class="copy-status" role="status"></span>
+    </div>`;
+  }
+
+  async function copyDetailValue(button) {
+    const panel = button.closest('.panel');
+    const field = panel.querySelector('[data-copy-value]');
+    const status = panel.querySelector('[role="status"]');
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(field.value ?? field.textContent);
+      status.textContent = t('copied');
+    } catch {
+      if (!field.isConnected) return;
+      field.focus();
+      if (field instanceof HTMLTextAreaElement) {
+        field.select();
+      } else {
+        const range = document.createRange();
+        range.selectNodeContents(field);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+      }
+      status.textContent = t('copyFailed');
+    }
+  }
+
+  function textPanel(label, value, listTag) {
+    const text = pick(value);
+    const lines = (Array.isArray(text) ? text : String(text).split(/\n+/))
+      .filter((line) => typeof line === 'string' && line.trim());
+    if (!lines.length) return '';
+    const tag = Array.isArray(text) && listTag ? 'li' : 'p';
+    const content = lines.map((line) => `<${tag}>${esc(line)}</${tag}>`).join('');
+    return `<section class="panel desc"><h2>${t(label)}</h2>${tag === 'li' ? `<${listTag} class="detail-list">${content}</${listTag}>` : content}</section>`;
+  }
+
+  function itemContent(item) {
+    const links = item.links;
+    if (item.type === 'skill') {
+      return `<div class="btns">
+        <a class="btn primary" href="${esc(links.download)}" download>${t('download')}${ICON.dl}</a>
+        ${linkBtn(links.entry, t('entry'))}${linkBtn(links.github, t('folder'), ICON.gh)}
+      </div>${textPanel('installation', item.installation, 'ol')}`;
+    }
+    if (item.type === 'site') {
+      return `<section class="panel copy-panel" aria-labelledby="siteUrlLabel">
+        <h2 id="siteUrlLabel">${t('siteUrl')}</h2>
+        <a class="detail-field site-url" dir="ltr" data-copy-value href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a>
+        ${copyActions('copyUrl')}
+      </section>${textPanel('features', item.features, 'ul')}`;
+    }
+    return `<section class="panel copy-panel" aria-labelledby="promptLabel">
+      <h2 id="promptLabel"><label for="promptText">${t('promptText')}</label></h2>
+      <textarea class="detail-field prompt-text" id="promptText" rows="8" dir="auto" readonly data-copy-value></textarea>
+      ${copyActions('copyPrompt')}
+    </section>`;
+  }
 
   function renderDetail(type, slug) {
     const p = items.find((x) => x.type === type && x.slug === slug);
@@ -355,52 +415,35 @@
     if (!p) { $app.innerHTML = `${backLink}<p class="empty">${t('notFound')}</p>`; return; }
 
     document.title = `${pick(p.title)} · ${t('siteName')}`;
-    const L = p.links || {};
-    const desc = String(pick(p.description) || '').split(/\n+/).filter(Boolean).map((s) => `<p>${esc(s)}</p>`).join('');
+    const summary = pick(p.summary);
     const tags = tagsOf(p).map((x) => `<span class="tag">${esc(x)}</span>`).join('');
     const diff = pick(p.difficulty);
-    const gh = `<a href="${esc(L.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
-
-    let buttons, steps, fileRows;
-    if (p.type === 'prompt') {
-      const [mine, other] = lang === 'fa' ? ['fa', 'en'] : ['en', 'fa'];
-      const lab = (l) => (l === 'fa' ? t('openFa') : t('openEn'));
-      buttons = linkBtn(L[mine], lab(mine), 'primary') + linkBtn(L[other], lab(other)) + linkBtn(L.github, t('folder'), '', ICON.gh);
-      steps = [t('p1').replace('{link}', gh), t('p2'), t('p3')];
-      fileRows = [[L.fa, t('fileFa')], [L.en, t('fileEn')]];
-    } else {
-      buttons = (L.download ? `<a class="btn primary" href="${esc(L.download)}" download>${t('download')}${ICON.dl}</a>` : '') +
-        linkBtn(L.entry, t('entry')) + linkBtn(L.github, t('folder'), '', ICON.gh);
-      steps = [t('s1'), t('s2'), t('s3').replace('{link}', `<a href="${esc(L.entry)}" target="_blank" rel="noopener noreferrer">SKILL.md</a>`)];
-      fileRows = [[L.entry, t('fileSkill')], ...(L.download ? [[L.download, t('fileZip')]] : [])];
-    }
+    const meta = `${diff ? `<span>${esc(diff)}</span>` : ''}${p.created ? `<span>${esc(fmtDate(p.created))}</span>` : ''}`;
     const inc = (p.includes || []).map((x) => `<span class="tag">${esc(x)}</span>`).join('');
+    const aside = [
+      p.image ? `<section class="panel"><h2>${t('preview')}</h2><img class="shot" src="${esc(p.image)}" alt="${esc(pick(p.title))}"></section>` : '',
+      inc ? `<section class="panel"><h2>${t('includes')}</h2><div class="tags">${inc}</div></section>` : '',
+    ].join('');
 
     $app.innerHTML = `
       <article class="detail">
         ${backLink}
         <header class="detail-head">
-          <span class="type-pill ${p.type}">${p.type === 'prompt' ? ICON.prompt.replace(/width="30" height="30"/, 'width="16" height="16"') : ICON.skill.replace(/width="30" height="30"/, 'width="16" height="16"')}${typeLabel(p.type)}</span>
+          <span class="type-pill ${p.type}">${ICON[p.type]}${typeLabel(p.type)}</span>
           <h1>${esc(pick(p.title))}</h1>
-          <p class="lead">${esc(pick(p.summary))}</p>
-          <div class="tags">${tags}</div>
-          <div class="meta">${diff ? `<span>${esc(diff)}</span>` : ''}${p.created ? `<span>${fmtDate(p.created)}</span>` : ''}</div>
+          ${summary ? `<p class="lead">${esc(summary)}</p>` : ''}
+          ${tags ? `<div class="tags">${tags}</div>` : ''}
+          ${meta ? `<div class="meta">${meta}</div>` : ''}
         </header>
-        <div class="btns">${buttons}</div>
-        <div class="cols">
+        <div class="detail-content${aside ? ' cols' : ''}">
           <div>
-            <section class="panel desc"><h2>${t('about')}</h2>${desc || '—'}</section>
-            <section class="panel"><h2>${t('howTo')}</h2><ol class="steps">${steps.map((s) => `<li><span>${s}</span></li>`).join('')}</ol></section>
+            ${itemContent(p)}
+            ${textPanel('about', p.description)}
           </div>
-          <div>
-            ${p.image ? `<section class="panel"><h2>${t('preview')}</h2><img class="shot" src="${esc(p.image)}" alt="${esc(pick(p.title))}"></section>` : ''}
-            <section class="panel"><h2>${t('files')}</h2>
-              <div class="tags" style="gap:10px">${fileRows.map(([h, l]) => `<a class="tag" style="padding:4px 12px;color:var(--accent);font-weight:600" href="${esc(h)}" target="_blank" rel="noopener noreferrer">${l} ↗</a>`).join('')}</div>
-            </section>
-            ${inc ? `<section class="panel"><h2>${t('includes')}</h2><div class="tags">${inc}</div></section>` : ''}
-          </div>
+          ${aside ? `<div>${aside}</div>` : ''}
         </div>
       </article>`;
+    if (p.type === 'prompt') document.getElementById('promptText').value = p.prompt;
     window.scrollTo(0, 0);
   }
 

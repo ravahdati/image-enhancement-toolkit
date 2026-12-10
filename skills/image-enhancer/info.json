@@ -9,8 +9,20 @@
     "en": "Denoise, upscale, contrast and sharpen photos locally in batch, with ready-made presets."
   },
   "description": {
-    "fa": "یک اسکیل Claude همراه با اسکریپت پایتون که عکس‌ها را بدون ساختن جزئیات ساختگی بهتر می‌کند.\n\nچهار پریست دارد: عمومی، نور کم، پرتره و اسکن سند. می‌توانید یک عکس یا کل یک پوشه را پردازش کنید و اندازه، شدت حذف نویز و شارپ را خودتان تنظیم کنید. فایل اصلی هرگز بازنویسی نمی‌شود.\n\nبرای ترمیم‌های سنگین مثل پارگی یا رنگی‌سازی، از پرامپت‌های این مجموعه در یک ابزار تصویری مولد استفاده کنید.",
-    "en": "A Claude Skill with a bundled Python script that improves photos without inventing fake detail.\n\nIt has four presets: auto, low light, portrait and document scan. Process one photo or a whole folder and tune size, denoise and sharpen strength. Your original file is never overwritten.\n\nFor heavy restoration such as tears or colorizing, use the prompts in this collection with a generative image tool."
+    "fa": "یک اسکیل Claude همراه با اسکریپت پایتون که عکس‌ها را بدون ساختن جزئیات ساختگی بهتر می‌کند.\n\nچهار پریست دارد: عمومی، نور کم، پرتره و اسکن سند. می‌توانید یک عکس یا کل یک پوشه را پردازش کنید و اندازه، شدت حذف نویز و شارپ را خودتان تنظیم کنید. فایل اصلی هرگز بازنویسی نمی‌شود.\n\nبرای ترمیم‌های سنگین مثل پارگی یا رنگی‌سازی، از یک ابزار تصویری مولد استفاده کنید.",
+    "en": "A Claude Skill with a bundled Python script that improves photos without inventing fake detail.\n\nIt has four presets: auto, low light, portrait and document scan. Process one photo or a whole folder and tune size, denoise and sharpen strength. Your original file is never overwritten.\n\nFor heavy restoration such as tears or colorizing, use a generative image tool."
+  },
+  "installation": {
+    "fa": [
+      "فایل ZIP اسکیل را دانلود کنید.",
+      "فایل ZIP را در بخش Skills ابزار خود بارگذاری کنید، یا آن را از حالت فشرده خارج کنید و پوشهٔ image-enhancer را در مسیر اسکیل‌های ابزار کپی کنید.",
+      "برای اجرای اسکریپت پایتون، وابستگی‌ها را با دستور pip install pillow numpy opencv-python-headless نصب کنید."
+    ],
+    "en": [
+      "Download the skill ZIP.",
+      "Upload the ZIP in your tool’s Skills section, or extract it and copy the image-enhancer folder to your tool’s skills directory.",
+      "To run the Python script, install its dependencies with pip install pillow numpy opencv-python-headless."
+    ]
   },
   "tags": {
     "fa": [
