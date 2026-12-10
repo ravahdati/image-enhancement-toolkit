@@ -1,0 +1,20 @@
+{
+  "title": {
+    "fa": "افزایش کیفیت پرتره تا 4K با نورپردازی سینمایی",
+    "en": "4K Cinematic Portrait Enhancement"
+  },
+  "summary": {
+    "fa": "پرامپتی برای بهبود وضوح، بافت و نور پرتره با تأکید بر حفظ هویت سوژه و پس‌زمینهٔ عکس مرجع.",
+    "en": "A prompt for refining portrait clarity, texture, and lighting while preserving the subject’s identity and the reference background."
+  },
+  "description": {
+    "fa": "📷 کاربردهای این پرامپت\n👤 بهبود جزئیات پرتره با تأکید بر حفظ فرم صورت، حالت چهره و پس‌زمینهٔ عکس مرجع.\n🔍 درخواست فوکوس دقیق روی چهره و عمق میدان کم، با شبیه‌سازی ظاهر پرترهٔ ثبت‌شده با Sony A1 و لنز ۸۵ میلی‌متری.\n💡 بهبود ملایم نور با حفظ جهت نور عکس، همراه با روشنایی‌های گرم، سایه‌های خنک و کنتراست سینمایی.\n🎞️ حفظ بافت طبیعی پوست، رنگ‌های متعادل و دانه‌بندی ظریف فیلم.\n🖥️ متن پرامپت خروجی 4K و رنگ ۱۰ بیتی را درخواست می‌کند. اندازه و عمق رنگ واقعی خروجی به ابزار ویرایش بستگی دارد.\n🎯 مناسب برای بهبود پرتره‌های مرجع با سبک سینمایی و ادیتوریال.",
+    "en": "📷 What this prompt helps with\n👤 Refine portrait details while preserving facial geometry, expression, and the reference background.\n🔍 Request sharp facial focus and shallow depth of field, emulating a Sony A1 portrait with an 85 mm lens.\n💡 Refine the lighting while keeping its original direction, with warm highlights, cool shadows, and cinematic contrast.\n🎞️ Retain natural skin texture, balanced colors, and subtle film grain.\n🖥️ The prompt requests 4K resolution and 10-bit color. The actual output resolution and color depth depend on the editing tool.\n🎯 Suitable for giving a reference portrait a cinematic editorial finish."
+  },
+  "tags": {
+    "fa": ["بهبود پرتره", "نورپردازی سینمایی", "حفظ هویت چهره", "4K"],
+    "en": ["Portrait enhancement", "Cinematic lighting", "Identity preservation", "4K"]
+  },
+  "promptFile": "prompt.txt",
+  "image": "preview.jpg"
+}

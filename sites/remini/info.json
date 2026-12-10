@@ -31,5 +31,6 @@
   "tags": {
     "fa": ["بهبود تصویر", "رفع تاری", "ترمیم عکس", "پرتره"],
     "en": ["Image enhancement", "Deblurring", "Photo restoration", "Portraits"]
-  }
+  },
+  "image": "preview.jpg"
 }
