@@ -15,5 +15,6 @@
     "fa": ["بهبود تصویر", "افزایش رزولوشن", "حفظ هویت چهره", "کاهش نویز"],
     "en": ["Image enhancement", "Upscaling", "Identity preservation", "Noise reduction"]
   },
-  "promptFile": "prompt.txt"
+  "promptFile": "prompt.txt",
+  "image": "preview.jpg"
 }
