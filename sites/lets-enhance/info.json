@@ -29,5 +29,6 @@
   "tags": {
     "fa": ["بهبود تصویر", "افزایش رزولوشن", "رفع تاری", "ترمیم عکس"],
     "en": ["Image enhancement", "Upscaling", "Deblurring", "Photo restoration"]
-  }
+  },
+  "image": "preview.jpg"
 }

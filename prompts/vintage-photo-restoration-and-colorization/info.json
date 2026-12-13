@@ -1,0 +1,20 @@
+{
+  "title": {
+    "fa": "ترمیم و رنگی‌سازی عکس سیاه‌وسفید قدیمی",
+    "en": "Vintage Black-and-White Photo Restoration and Colorization"
+  },
+  "summary": {
+    "fa": "ترمیم پارگی، چین‌خوردگی و خط‌وخش و رنگی‌سازی طبیعی عکس با حفظ سوژه، ترکیب‌بندی و جزئیات اصلی.",
+    "en": "Repair tears, creases, and scratches and apply natural colors while preserving the original subject, composition, and details."
+  },
+  "description": {
+    "fa": "این پرامپت برای ترمیم یک عکس سیاه‌وسفید قدیمی است. بخش‌های آسیب‌دیده یا ازدست‌رفته را بازسازی می‌کند و رنگ‌هایی متناسب با دورهٔ عکس، با اشباع طبیعی، به کار می‌برد. سوژه و ترکیب‌بندی عکس حفظ می‌شوند.",
+    "en": "Use this prompt to restore a single vintage black-and-white photograph. It calls for repairing damaged or missing areas and applying era-appropriate colors with natural saturation while preserving the original subject and composition."
+  },
+  "tags": {
+    "fa": ["ترمیم عکس", "رنگی‌سازی", "عکس سیاه‌وسفید"],
+    "en": ["Photo restoration", "Colorization", "Black-and-white photos"]
+  },
+  "promptFile": "prompt.txt",
+  "image": "preview.jpg"
+}
